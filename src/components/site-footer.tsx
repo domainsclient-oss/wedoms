@@ -1,6 +1,18 @@
 import { Phone, Mail, MapPin } from "lucide-react";
+import { cacheLife } from "next/cache";
 import Image from "next/image";
 import { site } from "@/lib/site";
+
+/** Cached for a day at a time, so the year rolls over without a redeploy. */
+async function Copyright() {
+  "use cache";
+  cacheLife("days");
+  return (
+    <p className="foot-copy">
+      © {new Date().getFullYear()} {site.name}. All rights reserved.
+    </p>
+  );
+}
 
 export function SiteFooter() {
   return (
@@ -29,6 +41,7 @@ export function SiteFooter() {
           </span>
         </a>
       </address>
+      <Copyright />
     </footer>
   );
 }

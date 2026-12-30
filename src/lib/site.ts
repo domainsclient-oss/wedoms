@@ -1,7 +1,14 @@
+/** Falls back when unset or empty; accepts a bare domain or a trailing slash. */
+function siteUrl(value?: string) {
+  const url = value?.trim();
+  if (!url) return "https://www.wedoms.com";
+  return new URL(/^https?:\/\//.test(url) ? url : `https://${url}`).origin;
+}
+
 export const site = {
   name: "Wedoms",
   // Override with NEXT_PUBLIC_SITE_URL for preview or staging deployments.
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.wedoms.com",
+  url: siteUrl(process.env.NEXT_PUBLIC_SITE_URL),
   title: "Wedoms | Websites, apps and AI automation from Chennai",
   description:
     "Wedoms designs and builds websites, custom web applications, SaaS products, mobile apps and AI automation. Based in Chennai, India.",

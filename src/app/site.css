@@ -608,8 +608,9 @@ address {
   display: flex;
   align-items: end;
   justify-content: space-between;
+  flex-wrap: wrap;
   gap: 3rem;
-  padding: clamp(3rem, 6vw, 6rem) var(--gut) 6.5rem;
+  padding: clamp(3rem, 6vw, 6rem) var(--gut) 2.25rem;
 }
 .foot img {
   width: clamp(15rem, 30vw, 30rem);
@@ -625,6 +626,13 @@ address {
 }
 .foot a:hover {
   text-decoration: underline;
+}
+
+/* Right padding keeps the line clear of the back to top button */
+.foot-copy {
+  flex-basis: 100%;
+  padding-right: 5rem;
+  font-size: 0.95em;
 }
 
 /* Back to top. Green with a white ring so it shows on every section colour. */
@@ -1008,8 +1016,12 @@ address {
   }
   .foot {
     flex-direction: column;
+    flex-wrap: nowrap;
     align-items: start;
     gap: 2rem;
+  }
+  .foot-copy {
+    flex-basis: auto;
   }
   .foot address {
     justify-items: start;
