@@ -3,6 +3,7 @@
 import { Phone } from "lucide-react";
 import Image from "next/image";
 import { MobileMenu } from "@/components/mobile-menu";
+import { ServicesMenu } from "@/components/services-menu";
 import { menu, site } from "@/lib/site";
 
 export function SiteHeader() {
@@ -25,11 +26,15 @@ export function SiteHeader() {
         <nav aria-label="Main" className="top-nav">
           {menu
             .filter((item) => item.label !== "Contact")
-            .map((item) => (
-              <a key={item.href} href={item.href}>
-                {item.label}
-              </a>
-            ))}
+            .map((item) =>
+              item.label === "Services" ? (
+                <ServicesMenu key={item.href} />
+              ) : (
+                <a key={item.href} href={item.href}>
+                  {item.label}
+                </a>
+              ),
+            )}
           <a href={site.phoneHref} className="top-phone">
             <Phone className="icon" aria-hidden="true" />
             <span>{site.phone}</span>

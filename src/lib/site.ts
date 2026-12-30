@@ -41,3 +41,9 @@ export const menu = [
   { href: "/#process", label: "How we work" },
   { href: "/#contact", label: "Contact" },
 ] as const;
+
+/** Submenu items. Each href matches the id of a service article on the home page. */
+export const serviceLinks = services.map((label) => ({
+  label,
+  href: `/#${label.toLowerCase().replaceAll(" ", "-")}`,
+}));

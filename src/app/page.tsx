@@ -76,19 +76,21 @@ function Stroke({
 
 function Service({
   id,
+  anchor,
   title,
   say,
   build,
   children,
 }: {
   id: string;
+  anchor: string;
   title: ReactNode;
   say: string;
   build: string;
   children: ReactNode;
 }) {
   return (
-    <article className={`svc svc-${id}`}>
+    <article id={anchor} className={`svc svc-${id}`}>
       <h3>{title}</h3>
       <div className="svc-pic">{children}</div>
       <dl className="talk">
@@ -166,6 +168,7 @@ export default function Home() {
 
           <Service
             id="website"
+            anchor="website-development"
             title={
               <>
                 <span>Website</span> <span>development</span>
@@ -182,6 +185,7 @@ export default function Home() {
 
           <Service
             id="ai"
+            anchor="ai-and-automation"
             title={
               <>
                 <span>AI and</span> <span>automation</span>
@@ -203,6 +207,7 @@ export default function Home() {
 
           <Service
             id="custom"
+            anchor="custom-web-applications"
             title={
               <>
                 <span>Custom web</span> <span>applications</span>
@@ -220,6 +225,7 @@ export default function Home() {
 
           <Service
             id="saas"
+            anchor="saas-development"
             title={
               <>
                 <span>SaaS</span> <span>development</span>
@@ -236,6 +242,7 @@ export default function Home() {
 
           <Service
             id="mobile"
+            anchor="mobile-app-development"
             title={
               <>
                 <span>Mobile app</span> <span>development</span>
