@@ -1,0 +1,36 @@
+export const site = {
+  name: "Wedoms",
+  // Override with NEXT_PUBLIC_SITE_URL for preview or staging deployments.
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.wedoms.com",
+  title: "Wedoms | Websites, apps and AI automation from Chennai",
+  description:
+    "Wedoms designs and builds websites, custom web applications, SaaS products, mobile apps and AI automation. Based in Chennai, India.",
+  email: "contact@wedoms.com",
+  phone: "044 4205 0510",
+  phoneHref: "tel:+914442050510",
+  address: {
+    street: "Bhoopathy Street",
+    city: "Chennai",
+    country: "India",
+    postcode: "600092",
+  },
+  mapHref:
+    "https://www.google.com/maps/search/?api=1&query=Bhoopathy+Street%2C+Chennai+600092%2C+India",
+} as const;
+
+export const services = [
+  "Website development",
+  "AI and automation",
+  "Custom web applications",
+  "SaaS development",
+  "Mobile app development",
+] as const;
+
+export const menu = [
+  { href: "/#top", label: "Home" },
+  { href: "/#services", label: "Services" },
+  { href: "/#about", label: "About" },
+  { href: "/#work", label: "Work" },
+  { href: "/#process", label: "How we work" },
+  { href: "/#contact", label: "Contact" },
+] as const;

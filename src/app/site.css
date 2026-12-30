@@ -1,0 +1,1117 @@
+/* Wedoms landing page.
+   Geometry comes from the logo: round-capped strokes at -40deg (long arm) and 45deg (short arm). */
+:root {
+  --blue: #1a90d0; /* primary, from logo */
+  --green: #8ec63f; /* secondary, from logo */
+  --ink: #04202f; /* text: logo blue taken almost to black */
+  --deep: #0a5c8c; /* links on white */
+  --sky: #e3f2fb; /* quiet field */
+  --gut: clamp(1.25rem, 4vw, 5rem);
+  --head: 5.75rem;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--head) + 1rem);
+}
+body {
+  background: #fff;
+  color: var(--ink);
+  font-family: var(--font-text), system-ui, sans-serif;
+  font-size: clamp(1.0625rem, 0.98rem + 0.3vw, 1.25rem);
+  line-height: 1.55;
+  overflow-x: clip;
+}
+h1,
+h2,
+h3 {
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+}
+h1 span,
+.svc h3 span,
+.contact h2 span {
+  display: block;
+}
+p {
+  text-wrap: pretty;
+}
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+address {
+  font-style: normal;
+}
+
+.skip {
+  position: fixed;
+  z-index: 50;
+  top: 0.5rem;
+  left: 0.5rem;
+  padding: 0.75rem 1.25rem;
+  background: var(--ink);
+  color: #fff;
+  border-radius: 99px;
+  translate: 0 -200%;
+}
+.skip:focus {
+  translate: 0 0;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  padding: 0.5rem 1.5rem;
+  border-radius: 99px;
+  background: var(--ink);
+  color: #fff;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+.btn:hover {
+  background: var(--deep);
+}
+.btn-big {
+  min-height: 3.75rem;
+  padding-inline: 2rem;
+}
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--deep);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
+}
+.link:hover {
+  color: var(--ink);
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.75rem;
+}
+
+/* One tick of the logo, used as a window or a solid */
+.tick {
+  aspect-ratio: 364.5 / 246;
+  background: currentColor;
+  mask: url("/assets/tick.svg") center / 100% 100% no-repeat;
+}
+.tick-blue {
+  color: var(--blue);
+}
+.tick-photo {
+  position: relative;
+  background: var(--green);
+}
+.tick-photo img,
+.stroke img {
+  object-fit: cover;
+}
+
+/* One stroke of the logo, with an upright photo inside */
+.stroke,
+.bar {
+  position: absolute;
+  width: var(--w);
+  height: var(--h);
+  border-radius: 999px;
+  rotate: var(--a, -40deg);
+}
+.stroke {
+  overflow: hidden;
+  background: var(--sky);
+}
+.stroke-in {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--in, 105%);
+  aspect-ratio: 1.15;
+  translate: calc(-50% + var(--ix, 0%)) calc(-50% + var(--iy, 0%));
+  rotate: calc(var(--a, -40deg) * -1);
+}
+
+/* Contact icons: sized to the text beside them */
+.icon {
+  flex: none;
+  width: 1.2em;
+  height: 1.2em;
+}
+.top-phone,
+.foot address a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+}
+.foot .icon {
+  color: var(--deep);
+}
+
+/* Header */
+.top {
+  position: sticky;
+  z-index: 20;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--head);
+  padding-inline: var(--gut);
+  background: #fff;
+}
+.top-logo img {
+  width: auto;
+  height: 4.9rem;
+}
+.top-nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 2.5vw, 2.5rem);
+  font-size: 1.0625rem;
+  font-weight: 500;
+}
+.top-nav a:not(.btn) {
+  padding-block: 0.6rem;
+}
+.top-nav a:not(.btn):hover {
+  text-decoration: underline;
+  text-decoration-color: var(--green);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.4em;
+}
+.thumbbar,
+.burger,
+.sheet {
+  display: none;
+}
+
+/* Hero: headline sits in the two empty spaces of the logo */
+.hero {
+  position: relative;
+  height: 47vw;
+  min-height: 34rem;
+  overflow: clip;
+}
+.hero h1 {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  font-size: 11vw;
+  font-stretch: 100%;
+  pointer-events: none;
+}
+.hero-dream {
+  position: absolute;
+  top: 2vw;
+  left: calc(var(--gut) - 0.4vw);
+}
+.hero-done {
+  position: absolute;
+  right: var(--gut);
+  bottom: 2.2vw;
+}
+.hero-mark {
+  position: absolute;
+  top: 1vw;
+  right: -1vw;
+  width: 81vw;
+  aspect-ratio: 484 / 260;
+}
+.hero-mark .tick {
+  position: absolute;
+  top: 2.5%;
+  width: 75.3%;
+}
+.hero-mark .tick-blue {
+  left: 1.34%;
+}
+.hero-mark .tick-photo {
+  left: 23.04%;
+}
+.hero-text {
+  position: absolute;
+  z-index: 2;
+  bottom: 2.6vw;
+  left: var(--gut);
+  width: 24vw;
+}
+.hero-text p {
+  max-width: 17vw;
+  font-size: clamp(0.95rem, 1.2vw, 1.4rem);
+}
+.hero-text .actions {
+  margin-top: 1.25rem;
+}
+
+/* Services */
+.intro {
+  padding: clamp(6rem, 13vw, 13rem) var(--gut) 0 34vw;
+}
+.intro h2 {
+  max-width: 17em;
+  font-size: clamp(2rem, 4vw, 4.5rem);
+  font-weight: 600;
+  font-stretch: 90%;
+  line-height: 1.04;
+  text-wrap: balance;
+}
+.svc {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  padding: clamp(6rem, 11vw, 12rem) var(--gut);
+}
+.svc h3 {
+  position: relative;
+  z-index: 2;
+  font-size: 10vw;
+}
+.svc-pic {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+}
+.talk {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  gap: 1.75rem;
+  max-width: 27rem;
+}
+.talk dt {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.35rem;
+  font-weight: 600;
+}
+.talk-say {
+  font-size: 1.3em;
+  line-height: 1.35;
+}
+.ticks {
+  width: 2.1rem;
+  flex: none;
+}
+
+.svc-website {
+  min-height: 62vw;
+}
+.svc-website h3 {
+  font-stretch: 130%;
+  font-size: 8.7vw;
+}
+.svc-website h3 span + span {
+  padding-left: 9vw;
+}
+.svc-website .stroke {
+  --w: 58vw;
+  --h: 24vw;
+  top: 24vw;
+  right: -5vw;
+}
+.svc-website .talk {
+  margin-top: 6vw;
+}
+
+.svc-ai {
+  min-height: 62vw;
+  background: var(--blue);
+}
+.svc-ai h3 {
+  color: #fff;
+  font-stretch: 60%;
+  font-size: 14vw;
+  text-align: right;
+}
+.svc-ai .tick {
+  position: absolute;
+  top: 9vw;
+  left: -9vw;
+  width: 74vw;
+}
+.svc-ai .talk {
+  margin: 3vw 0 0 auto;
+  width: 34vw;
+}
+.svc-ai .ticks path {
+  stroke: #fff;
+}
+
+.svc-custom {
+  min-height: 68vw;
+}
+.svc-custom h3 {
+  font-stretch: 78%;
+  font-size: 11vw;
+}
+.svc-custom h3 span + span {
+  padding-left: 27vw;
+}
+.svc-custom .stroke,
+.svc-custom .bar {
+  --w: 56vw;
+  --h: 19vw;
+  top: 33vw;
+}
+.svc-custom .stroke {
+  left: 2vw;
+  --in: 112%;
+}
+.svc-custom .bar {
+  left: -22vw;
+  background: var(--green);
+}
+.svc-custom .talk {
+  margin: 7vw 0 0 auto;
+  width: 34vw;
+}
+
+.svc-saas {
+  min-height: 60vw;
+  background: var(--sky);
+}
+.svc-saas h3 span:first-child {
+  font-size: 22.6vw;
+  font-stretch: 150%;
+  line-height: 0.76;
+  letter-spacing: -0.05em;
+  margin-left: -1vw;
+}
+.svc-saas h3 span + span {
+  margin-top: 2.5vw;
+  font-size: 6vw;
+  font-stretch: 100%;
+}
+.svc-saas .stroke {
+  --a: 45deg;
+  --w: 62vw;
+  --h: 23vw;
+  --in: 100%;
+  top: 19vw;
+  right: 4vw;
+}
+.svc-saas .talk {
+  margin-top: 4vw;
+  width: 30vw;
+}
+
+.svc-mobile {
+  min-height: 58vw;
+}
+.svc-mobile h3 {
+  font-stretch: 110%;
+  font-size: 9.4vw;
+  text-align: right;
+}
+.svc-mobile .stroke {
+  --w: 64vw;
+  --h: 29vw;
+  --in: 92%;
+  --ix: 4%;
+  top: 17vw;
+  left: -5vw;
+}
+.svc-mobile .talk {
+  margin: 5vw 0 0 auto;
+  width: 30vw;
+}
+
+/* Process: two panels overlapping like the ticks */
+.process {
+  padding: clamp(4rem, 8vw, 9rem) var(--gut) clamp(6rem, 11vw, 12rem);
+}
+.process h2 {
+  max-width: 11em;
+  font-size: clamp(2.5rem, 6.6vw, 8rem);
+  font-stretch: 85%;
+  line-height: 0.95;
+}
+.panels {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  margin-top: 5vw;
+}
+.panel {
+  position: relative;
+  grid-row: 1;
+  overflow: clip;
+  padding: clamp(1.75rem, 3.5vw, 4rem);
+  border-radius: clamp(2rem, 5vw, 6rem);
+}
+.panel-one {
+  grid-column: 1 / 8;
+  margin-bottom: 13vw;
+  padding-right: 11vw;
+  background: var(--blue);
+}
+.panel-two {
+  z-index: 1;
+  grid-column: 7 / 13;
+  margin-top: 13vw;
+  background: var(--green);
+}
+.panel > .tick {
+  width: min(70%, 26rem);
+  color: #fff;
+}
+.panel h3 {
+  margin: 2rem 0 1.75rem;
+  font-size: clamp(1.75rem, 3.1vw, 3.5rem);
+  font-stretch: 90%;
+  line-height: 1;
+}
+.panel ol {
+  display: grid;
+  gap: 1.5rem;
+}
+.panel h4 {
+  font-size: 1.2em;
+  font-weight: 700;
+}
+.panel p {
+  max-width: 34ch;
+}
+
+/* Contact */
+.contact {
+  display: grid;
+  grid-template-columns: 7fr 4fr;
+  gap: 4vw 8vw;
+  padding: clamp(4rem, 8vw, 9rem) var(--gut);
+  background: var(--green);
+}
+.contact h2 {
+  grid-column: 1 / -1;
+  margin-top: -0.95em;
+  font-size: 13vw;
+  font-stretch: 95%;
+}
+.contact h2 span + span {
+  padding-left: 9vw;
+}
+.brief {
+  display: grid;
+  gap: 0.6rem;
+}
+.brief > label,
+.brief legend {
+  font-size: 1.15em;
+  font-weight: 600;
+}
+.brief > input,
+.brief textarea {
+  width: 100%;
+  margin-bottom: 1.25rem;
+  padding: 1rem 1.25rem;
+  border: 2px solid var(--ink);
+  border-radius: 1.25rem;
+  background: #fff;
+  font-size: 1.05em;
+}
+.brief textarea {
+  resize: vertical;
+}
+.brief ::placeholder {
+  color: #4d6471;
+  opacity: 1;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 0.6rem 0 1.5rem;
+}
+.chip {
+  position: relative;
+  cursor: pointer;
+}
+.chip input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.chip span {
+  display: flex;
+  align-items: center;
+  min-height: 2.9rem;
+  padding-inline: 1.15rem;
+  border: 2px solid var(--ink);
+  border-radius: 99px;
+  font-size: 0.95em;
+  font-weight: 500;
+}
+.chip:hover span {
+  background: #a9d566;
+}
+.chip input:checked + span {
+  background: var(--ink);
+  color: #fff;
+}
+.chip input:checked + span::before {
+  content: "";
+  width: 1.1em;
+  aspect-ratio: 364.5 / 246;
+  margin-right: 0.5em;
+  background: var(--green);
+  mask: url("/assets/tick.svg") center / 100% 100% no-repeat;
+}
+.chip input:focus-visible + span {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+.brief .btn {
+  justify-self: start;
+}
+.brief-note {
+  max-width: 46ch;
+  font-size: 0.95em;
+}
+.reach {
+  display: grid;
+  align-content: start;
+  gap: 2rem;
+}
+.reach a {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  padding-block: 0.3rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.25em;
+}
+.reach a:hover {
+  text-decoration-thickness: 4px;
+}
+.reach-big {
+  font-size: clamp(1.25rem, 1.75vw, 2rem);
+}
+
+/* Footer */
+.foot {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 3rem;
+  padding: clamp(3rem, 6vw, 6rem) var(--gut) 6.5rem;
+}
+.foot img {
+  width: clamp(15rem, 30vw, 30rem);
+  height: auto;
+}
+.foot address {
+  display: grid;
+  justify-items: end;
+  text-align: right;
+}
+.foot a {
+  padding-block: 0.5rem;
+}
+.foot a:hover {
+  text-decoration: underline;
+}
+
+/* Back to top. Green with a white ring so it shows on every section colour. */
+.to-top {
+  position: fixed;
+  z-index: 25;
+  right: var(--gut);
+  bottom: 1.5rem;
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0.4rem 1.2rem #04202f4d;
+}
+.to-top svg {
+  width: 1.6rem;
+  height: 1.6rem;
+  stroke-width: 2.5;
+  transition: translate 0.2s;
+}
+.to-top:hover svg {
+  translate: 0 -3px;
+}
+.to-top:focus-visible {
+  border-radius: 50%;
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+    visibility: hidden;
+  }
+  to {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+@supports (animation-timeline: scroll()) {
+  .to-top {
+    animation: appear linear both;
+    animation-timeline: scroll(root);
+    animation-range: 60vh 90vh;
+  }
+}
+
+/* 404 */
+.lost {
+  display: grid;
+  grid-template-columns: 6fr 5fr;
+  align-items: center;
+  gap: 5vw;
+  min-height: calc(100svh - var(--head));
+  padding: 3rem var(--gut);
+  overflow: clip;
+}
+.lost-mark {
+  position: relative;
+  margin-left: -8vw;
+  padding-right: 18%;
+}
+.lost-mark svg {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 82%;
+  overflow: visible;
+}
+.lost-mark path {
+  fill: none;
+  stroke: var(--green);
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-dasharray: 0.01 13;
+}
+.lost h1 {
+  font-size: clamp(2.75rem, 6.5vw, 8rem);
+  font-stretch: 85%;
+}
+.lost p {
+  max-width: 40ch;
+  margin: 1.75rem 0;
+}
+
+@media (max-width: 1000px) {
+  .top-phone {
+    display: none;
+  }
+}
+
+/* Phones and small tablets: its own composition */
+@media (max-width: 860px) {
+  :root {
+    --head: 5rem;
+  }
+  body {
+    padding-bottom: calc(4.75rem + env(safe-area-inset-bottom));
+  }
+  .top-logo img {
+    height: 4.4rem;
+  }
+  .top-nav {
+    display: none;
+  }
+  html:has(.sheet:popover-open) {
+    overflow: hidden;
+  }
+  .burger {
+    display: grid;
+    place-content: center;
+    gap: 0.4rem;
+    width: 3.25rem;
+    height: 3.25rem;
+    margin-right: -0.6rem;
+    cursor: pointer;
+  }
+  .burger span {
+    width: 1.9rem;
+    height: 0.28rem;
+    border-radius: 99px;
+    background: var(--ink);
+    transition:
+      transform 0.25s,
+      opacity 0.15s;
+  }
+  .burger:has(+ .sheet:popover-open) span:nth-child(1) {
+    transform: translateY(0.68rem) rotate(45deg);
+  }
+  .burger:has(+ .sheet:popover-open) span:nth-child(2) {
+    opacity: 0;
+  }
+  .burger:has(+ .sheet:popover-open) span:nth-child(3) {
+    transform: translateY(-0.68rem) rotate(-45deg);
+  }
+  .sheet:popover-open {
+    position: fixed;
+    inset: var(--head) 0 calc(4.2rem + env(safe-area-inset-bottom));
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.5rem;
+    width: auto;
+    height: auto;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 1.25rem var(--gut);
+    border: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: var(--blue);
+    color: var(--ink);
+  }
+  .sheet li a {
+    display: block;
+    padding-block: 0.55rem;
+    font-family: var(--font-display);
+    font-size: clamp(2rem, min(11.5vw, 7svh), 4.5rem);
+    font-weight: 800;
+    font-stretch: 85%;
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+  .sheet li a:active {
+    color: #fff;
+  }
+  .sheet-reach {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.75rem;
+  }
+  .sheet-reach a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
+    min-height: 2.75rem;
+    font-weight: 600;
+  }
+  .to-top {
+    bottom: calc(5.1rem + env(safe-area-inset-bottom));
+  }
+  .thumbbar {
+    position: fixed;
+    z-index: 30;
+    inset: auto 0 0;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.6rem 0.75rem calc(0.6rem + env(safe-area-inset-bottom));
+    background: #fff;
+    box-shadow: 0 -1px 0 #04202f26;
+    font-size: 1rem;
+    font-weight: 600;
+  }
+  .thumbbar .btn {
+    padding-inline: 1rem;
+  }
+  .thumbbar a:not(.btn) {
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+    min-height: 3rem;
+    padding-inline: clamp(0.4rem, 2.5vw, 0.75rem);
+    white-space: nowrap;
+  }
+
+  .hero {
+    display: grid;
+    height: auto;
+    min-height: 0;
+    grid-template-columns: minmax(0, 1fr);
+    padding: 0.5rem var(--gut) 1rem;
+  }
+  .hero h1 {
+    position: static;
+    display: contents;
+    font-size: 20.5vw;
+  }
+  .hero h1 span {
+    position: relative;
+    z-index: 2;
+    inset: auto;
+    font-family: var(--font-display);
+    font-size: 20.5vw;
+    font-weight: 800;
+    font-stretch: 88%;
+    line-height: 0.85;
+  }
+  .hero-dream {
+    order: 1;
+  }
+  .hero-mark {
+    order: 2;
+    position: relative;
+    top: 0;
+    right: auto;
+    width: 128vw;
+    margin: -7vw 0 0 -24vw;
+  }
+  .hero-done {
+    order: 3;
+    justify-self: end;
+    margin-top: -15vw;
+  }
+  .hero-text {
+    order: 4;
+    position: static;
+    width: auto;
+    margin-top: 1.75rem;
+  }
+  .hero-text p {
+    max-width: 34ch;
+    font-size: 1.125rem;
+  }
+
+  .intro {
+    padding: 6rem var(--gut) 1rem;
+  }
+  .svc {
+    display: flex;
+    flex-direction: column;
+    min-height: 0 !important;
+    padding-block: 4.5rem;
+  }
+  .svc h3 {
+    font-size: 15vw;
+    text-align: left;
+  }
+  .svc-pic {
+    position: relative;
+    inset: auto;
+    height: 92vw;
+    margin: -5vw calc(var(--gut) * -1) 0;
+  }
+  .svc .talk {
+    width: auto;
+    margin: 1.5rem 0 0;
+  }
+  .svc .stroke,
+  .svc .bar {
+    --w: 112vw;
+    --h: 46vw;
+    --in: 100%;
+    --ix: 0%;
+    top: 24vw;
+    right: auto;
+    left: -2vw;
+  }
+  .svc-website h3 {
+    font-size: 11.6vw;
+    font-stretch: 105%;
+  }
+  .svc-website h3 span + span {
+    padding-left: 3vw;
+  }
+  .svc-ai h3 {
+    font-size: 22vw;
+  }
+  .svc-ai .svc-pic {
+    height: 82vw;
+    margin-top: -2vw;
+  }
+  .svc-ai .tick {
+    top: 0;
+    left: -12vw;
+    width: 122vw;
+  }
+  .svc-custom h3 {
+    font-size: 14.5vw;
+  }
+  .svc-custom h3 span + span {
+    padding-left: 0;
+  }
+  .svc-custom .stroke {
+    --h: 36vw;
+    left: 8vw;
+    top: 30vw;
+  }
+  .svc-custom .bar {
+    --h: 36vw;
+    left: -46vw;
+    top: 22vw;
+  }
+  .svc-saas h3 span:first-child {
+    font-size: 28.5vw;
+    font-stretch: 120%;
+    margin-left: -1vw;
+  }
+  .svc-saas h3 span + span {
+    margin-top: 4vw;
+    font-size: 11.6vw;
+  }
+  .svc-saas .stroke {
+    --h: 48vw;
+    left: 0;
+  }
+  .svc-mobile h3 {
+    font-size: 11.6vw;
+  }
+  .svc-mobile .stroke {
+    --h: 54vw;
+    left: -8vw;
+  }
+
+  .panels {
+    display: block;
+    margin: 2.5rem calc(var(--gut) * -0.5) 0;
+  }
+  .panel {
+    padding: 2rem 1.75rem 2.25rem;
+  }
+  .panel-one {
+    width: 90%;
+    margin: 0;
+    padding-bottom: 5rem;
+  }
+  .panel-two {
+    width: 90%;
+    margin: -3rem 0 0 auto;
+  }
+  .panel > .tick {
+    width: 60%;
+  }
+
+  .contact {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    padding-block: 4rem;
+  }
+  .contact h2 {
+    font-size: 17vw;
+    font-stretch: 80%;
+  }
+  .brief .btn {
+    justify-self: stretch;
+  }
+  .reach-big {
+    font-size: clamp(1.25rem, 6.2vw, 1.5rem);
+  }
+  .foot {
+    flex-direction: column;
+    align-items: start;
+    gap: 2rem;
+  }
+  .foot address {
+    justify-items: start;
+    text-align: left;
+  }
+  .lost {
+    grid-template-columns: 1fr;
+    align-content: center;
+  }
+}
+
+/* Motion. Load: the logo is ticked off once. Scroll: photos travel along their stroke. */
+@keyframes wipe {
+  from {
+    clip-path: polygon(-60% 0, -57% 0, 0% 100%, -60% 100%);
+  }
+  to {
+    clip-path: polygon(-60% 0, 100% 0, 157% 100%, -60% 100%);
+  }
+}
+@keyframes travel {
+  from {
+    transform: translateX(-16%);
+  }
+  to {
+    transform: translateX(10%);
+  }
+}
+@keyframes travel-back {
+  from {
+    transform: translateX(22%);
+  }
+  to {
+    transform: translateX(-14%);
+  }
+}
+@keyframes drift {
+  from {
+    transform: scale(1.12) translateY(-4%);
+  }
+  to {
+    transform: scale(1.12) translateY(4%);
+  }
+}
+@keyframes slide-in {
+  from {
+    transform: translateX(var(--from, -4vw));
+  }
+  to {
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero .tick-blue,
+  .lost .tick-blue {
+    animation: wipe 0.55s cubic-bezier(0.6, 0, 0.2, 1) 0.1s both;
+  }
+  .hero .tick-photo {
+    animation: wipe 0.75s cubic-bezier(0.5, 0, 0.1, 1) 0.5s both;
+  }
+  @supports (animation-timeline: view()) {
+    .stroke {
+      animation: travel linear both;
+      animation-timeline: view();
+    }
+    .svc-custom .bar {
+      animation: travel-back linear both;
+      animation-timeline: view();
+    }
+    .stroke img,
+    .svc-ai .tick img {
+      animation: drift linear both;
+      animation-timeline: view();
+    }
+    .svc h3 span + span,
+    .contact h2 span + span {
+      animation: slide-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 35%;
+    }
+    .svc-ai h3 span + span,
+    .svc-mobile h3 span + span {
+      --from: 4vw;
+    }
+    .svc-ai .tick,
+    .panel > .tick {
+      animation: wipe linear both;
+      animation-timeline: view();
+      animation-range: entry 20% cover 45%;
+    }
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sheet:popover-open {
+    animation: wipe 0.4s cubic-bezier(0.5, 0, 0.1, 1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .burger span {
+    transition: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}

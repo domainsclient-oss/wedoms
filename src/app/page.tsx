@@ -1,69 +1,355 @@
-import Image from "next/image";
+import { Phone, Mail, MapPin } from "lucide-react";
+import Image, { type StaticImageData } from "next/image";
+import type { Metadata } from "next";
+import type { ReactNode } from "react";
+import { BackToTop } from "@/components/back-to-top";
+import { BriefForm } from "@/components/brief-form";
+import { About } from "@/components/sections/about";
+import { Benefits } from "@/components/sections/benefits";
+import { Cases } from "@/components/sections/cases";
+import { Features } from "@/components/sections/features";
+import { Showcase } from "@/components/sections/showcase";
+import { Statement } from "@/components/sections/statement";
+import { Testimonials } from "@/components/sections/testimonials";
+import { SiteFooter } from "@/components/site-footer";
+import { SiteHeader } from "@/components/site-header";
+import { Ticks } from "@/components/ticks";
+import { services, site } from "@/lib/site";
+import automation from "@/images/automation.webp";
+import custom from "@/images/custom.webp";
+import dream from "@/images/dream.webp";
+import mobile from "@/images/mobile.webp";
+import saas from "@/images/saas.webp";
+import website from "@/images/website.webp";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  name: site.name,
+  url: site.url,
+  logo: `${site.url}/assets/logo.svg`,
+  image: `${site.url}/opengraph-image.png`,
+  description: site.description,
+  email: site.email,
+  telephone: "+91 44 4205 0510",
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: site.address.street,
+    addressLocality: site.address.city,
+    postalCode: site.address.postcode,
+    addressCountry: "IN",
+  },
+  makesOffer: services.map((name) => ({
+    "@type": "Offer",
+    itemOffered: { "@type": "Service", name },
+  })),
+};
+
+/** A photograph seen through one stroke of the logo. */
+function Stroke({
+  src,
+  alt,
+  className = "",
+}: {
+  src: StaticImageData;
+  alt: string;
+  className?: string;
+}) {
+  return (
+    <div className={`stroke ${className}`}>
+      <div className="stroke-in">
+        <Image
+          src={src}
+          alt={alt}
+          fill
+          quality={60}
+          sizes="(max-width: 860px) 150vw, 90vw"
+        />
+      </div>
+    </div>
+  );
+}
+
+function Service({
+  id,
+  title,
+  say,
+  build,
+  children,
+}: {
+  id: string;
+  title: ReactNode;
+  say: string;
+  build: string;
+  children: ReactNode;
+}) {
+  return (
+    <article className={`svc svc-${id}`}>
+      <h3>{title}</h3>
+      <div className="svc-pic">{children}</div>
+      <dl className="talk">
+        <div>
+          <dt>
+            <Ticks count={1} />
+            You say
+          </dt>
+          <dd className="talk-say">“{say}”</dd>
+        </div>
+        <div>
+          <dt>
+            <Ticks count={2} />
+            We build
+          </dt>
+          <dd>{build}</dd>
+        </div>
+      </dl>
+    </article>
+  );
+}
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
+      <SiteHeader />
+      <main id="main">
+        <section className="hero">
+          <h1>
+            <span className="hero-dream">Dream it.</span>{" "}
+            <span className="hero-done">Done.</span>
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+          <div className="hero-mark">
+            <div className="tick tick-blue" />
+            <div className="tick tick-photo">
+              <Image
+                src={dream}
+                alt="A white staircase winding over green hills that rise out of the clouds"
+                fill
+                quality={60}
+                sizes="(max-width: 860px) 130vw, 62vw"
+                loading="eager"
+                fetchPriority="high"
+              />
+            </div>
+          </div>
+          <div className="hero-text">
+            <p>
+              Wedoms is a Chennai studio that turns ideas into websites, apps,
+              SaaS products and AI automation.
+            </p>
+            <div className="actions">
+              <a href="#contact" className="btn btn-big">
+                Start a project
+              </a>
+              <a href="#services" className="link">
+                See what we build
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <section id="services" aria-labelledby="services-title">
+          <div className="intro">
+            <h2 id="services-title">
+              You describe it in your words. We hand it back as software.
+            </h2>
+          </div>
+
+          <Service
+            id="website"
+            title={
+              <>
+                <span>Website</span> <span>development</span>
+              </>
+            }
+            say="Our site looks like everyone else’s, and nobody stays on it."
+            build="A fast website designed from scratch around what you sell, easy to find on Google and simple for your team to update."
           >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
+            <Stroke
+              src={website}
+              alt="A white door standing open on a green hill, with clouds inside it"
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+          </Service>
+
+          <Service
+            id="ai"
+            title={
+              <>
+                <span>AI and</span> <span>automation</span>
+              </>
+            }
+            say="Someone here copies the same data into three systems every day."
+            build="Assistants and workflows that read, sort, reply and file for you, and pass the tricky cases to a person."
           >
-            Documentation
-          </a>
-        </div>
+            <div className="tick tick-photo">
+              <Image
+                src={automation}
+                alt="Blue glass balls rolling along a looping white marble run in a meadow"
+                fill
+                quality={60}
+                sizes="(max-width: 860px) 130vw, 75vw"
+              />
+            </div>
+          </Service>
+
+          <Service
+            id="custom"
+            title={
+              <>
+                <span>Custom web</span> <span>applications</span>
+              </>
+            }
+            say="The whole business runs on one spreadsheet, and only one person understands it."
+            build="A web application shaped to the way you already work, with your own roles, approvals and reports."
+          >
+            <div className="bar" />
+            <Stroke
+              src={custom}
+              alt="White and green tools, each resting in a slot cut to its exact shape"
+            />
+          </Service>
+
+          <Service
+            id="saas"
+            title={
+              <>
+                <span>SaaS</span> <span>development</span>
+              </>
+            }
+            say="We have an idea for a product, but not the product."
+            build="Sign-up, billing, accounts and the one feature people will pay for. Launched small, structured to grow."
+          >
+            <Stroke
+              src={saas}
+              alt="A tower of identical white rooms above the clouds, each furnished differently"
+            />
+          </Service>
+
+          <Service
+            id="mobile"
+            title={
+              <>
+                <span>Mobile app</span> <span>development</span>
+              </>
+            }
+            say="Our customers do everything on their phones. Except deal with us."
+            build="An app for Android and iOS that opens quickly, copes with patchy networks and feels at home on both."
+          >
+            <Stroke
+              src={mobile}
+              alt="A hand holding a phone whose screen is a window with grass growing in it and clouds drifting out"
+            />
+          </Service>
+        </section>
+
+        <Statement />
+        <About />
+        <Features />
+        <Cases />
+        <Showcase />
+
+        <section
+          id="process"
+          className="process"
+          aria-labelledby="process-title"
+        >
+          <h2 id="process-title">
+            Our logo is two ticks. So is every project.
+          </h2>
+          <ol className="panels">
+            <li className="panel panel-one">
+              <div className="tick" aria-hidden="true" />
+              <h3>One tick: understood</h3>
+              <ol>
+                <li>
+                  <h4>We listen</h4>
+                  <p>
+                    You tell us the problem and who has it. We ask questions
+                    until we can explain it back to you.
+                  </p>
+                </li>
+                <li>
+                  <h4>We draw it</h4>
+                  <p>
+                    You see the screens and agree the scope before anyone writes
+                    code.
+                  </p>
+                </li>
+              </ol>
+            </li>
+            <li className="panel panel-two">
+              <div className="tick" aria-hidden="true" />
+              <h3>Two ticks: delivered</h3>
+              <ol>
+                <li>
+                  <h4>We build it</h4>
+                  <p>
+                    You get a working version to click through as it grows, so
+                    changes happen early.
+                  </p>
+                </li>
+                <li>
+                  <h4>We launch it</h4>
+                  <p>
+                    We test it, put it live and show your team how to run it.
+                  </p>
+                </li>
+              </ol>
+            </li>
+          </ol>
+        </section>
+
+        <Benefits />
+        <Testimonials />
+
+        <section
+          id="contact"
+          className="contact"
+          aria-labelledby="contact-title"
+        >
+          <h2 id="contact-title">
+            <span>Tell us</span> <span>the dream.</span>
+          </h2>
+          <BriefForm />
+          <address className="reach">
+            <p>
+              Rather talk?
+              <a href={site.phoneHref} className="reach-big">
+                <Phone className="icon" aria-hidden="true" />
+                <span>{site.phone}</span>
+              </a>
+            </p>
+            <p>
+              Rather write it yourself?
+              <a href={`mailto:${site.email}`} className="reach-big">
+                <Mail className="icon" aria-hidden="true" />
+                <span>{site.email}</span>
+              </a>
+            </p>
+            <p>
+              Rather visit?
+              <a href={site.mapHref} target="_blank" rel="noopener noreferrer">
+                <MapPin className="icon" aria-hidden="true" />
+                <span>
+                  {site.address.street}, {site.address.city},{" "}
+                  {site.address.country}, {site.address.postcode}
+                </span>
+              </a>
+            </p>
+          </address>
+        </section>
+        <BackToTop />
       </main>
-    </div>
+      <SiteFooter />
+    </>
   );
 }
