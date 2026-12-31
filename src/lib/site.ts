@@ -13,8 +13,8 @@ export const site = {
   description:
     "Wedoms designs and builds websites, custom web applications, SaaS products, mobile apps and AI automation. Based in Chennai, India.",
   email: "contact@wedoms.com",
-  phone: "044 4205 0510",
-  phoneHref: "tel:+914442050510",
+  phone: "+91 98407 79113",
+  phoneHref: "tel:+919840779113",
   address: {
     street: "Bhoopathy Street",
     city: "Chennai",

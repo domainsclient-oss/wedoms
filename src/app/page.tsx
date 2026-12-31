@@ -29,7 +29,7 @@ const jsonLd = {
   description: site.description,
   sameAs: social.flatMap((s) => s.href || []),
   email: site.email,
-  telephone: "+91 44 4205 0510",
+  telephone: site.phone,
   address: {
     "@type": "PostalAddress",
     streetAddress: site.address.street,
