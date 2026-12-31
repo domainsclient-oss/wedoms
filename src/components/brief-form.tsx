@@ -11,10 +11,10 @@ export function BriefForm() {
     event.preventDefault();
     const data = new FormData(event.currentTarget);
     const name = String(data.get("name")).trim();
-    const picked = data.getAll("service").join(", ");
+    const service = String(data.get("service"));
     const body = [
-      String(data.get("dream")).trim(),
-      picked && `Services: ${picked}`,
+      String(data.get("message")).trim(),
+      service && `Service: ${service}`,
       name,
     ]
       .filter(Boolean)
@@ -26,27 +26,9 @@ export function BriefForm() {
 
   return (
     <form className="brief" onSubmit={compose}>
-      <label htmlFor="dream">What do you want to exist?</label>
-      <textarea
-        id="dream"
-        name="dream"
-        rows={4}
-        maxLength={1200}
-        required
-        placeholder="A booking app for our three clinics"
-      />
-      <fieldset>
-        <legend>What might it need?</legend>
-        <div className="chips">
-          {services.map((service) => (
-            <label key={service} className="chip">
-              <input type="checkbox" name="service" value={service} />
-              <span>{service}</span>
-            </label>
-          ))}
-        </div>
-      </fieldset>
-      <label htmlFor="name">Your name</label>
+      <label htmlFor="name">
+        Name <span>Required</span>
+      </label>
       <input
         id="name"
         name="name"
@@ -55,13 +37,33 @@ export function BriefForm() {
         maxLength={100}
         required
       />
-      <button type="submit" className="btn btn-big">
+      <label htmlFor="service">
+        Service <span>Optional</span>
+      </label>
+      <select id="service" name="service" defaultValue="">
+        <option value="">Not sure yet</option>
+        {services.map((service) => (
+          <option key={service}>{service}</option>
+        ))}
+      </select>
+      <label htmlFor="message">
+        Message <span>Required</span>
+      </label>
+      <textarea
+        id="message"
+        name="message"
+        rows={3}
+        maxLength={1200}
+        required
+        placeholder="What do you need, and by when?"
+      />
+      <button type="submit" className="btn btn-gold">
         Write the email
       </button>
-      <p className="brief-note" role="status">
+      <p role="status">
         {opened
           ? `Your email app should now be open with the message ready to send. If it isn't, write to ${site.email}.`
-          : "This opens your email app with the message filled in. You press send."}
+          : "Opens your email app with the message filled in. You press send."}
       </p>
     </form>
   );

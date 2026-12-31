@@ -35,10 +35,10 @@ export const services = [
 
 export const menu = [
   { href: "/#top", label: "Home" },
-  { href: "/#services", label: "Services" },
-  { href: "/#about", label: "About" },
   { href: "/#work", label: "Work" },
+  { href: "/#services", label: "Services" },
   { href: "/#process", label: "How we work" },
+  { href: "/#about", label: "About" },
   { href: "/#contact", label: "Contact" },
 ] as const;
 

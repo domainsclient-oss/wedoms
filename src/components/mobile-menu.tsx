@@ -19,7 +19,6 @@ export function MobileMenu() {
       >
         <span />
         <span />
-        <span />
       </button>
       <nav
         ref={panel}

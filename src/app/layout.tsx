@@ -1,17 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { Anybody, Instrument_Sans } from "next/font/google";
+import { Inter_Tight } from "next/font/google";
 import { site } from "@/lib/site";
 import "./globals.css";
 import "./site.css";
 import "./sections.css";
 
-const display = Anybody({
-  variable: "--font-display",
-  subsets: ["latin"],
-  axes: ["wdth"],
-});
-
-const text = Instrument_Sans({
+const text = Inter_Tight({
   variable: "--font-text",
   subsets: ["latin"],
 });
@@ -41,7 +35,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${display.variable} ${text.variable}`}>
+    <html lang="en" className={text.variable}>
       <body>{children}</body>
     </html>
   );

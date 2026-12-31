@@ -1,11 +1,31 @@
 /* eslint-disable @next/next/no-html-link-for-pages --
    Plain anchors on purpose: next/link ignores a second click on the same #section. */
-import { Phone } from "lucide-react";
-import Image from "next/image";
+import { Logo } from "@/components/logo";
 import { MobileMenu } from "@/components/mobile-menu";
 import { ServicesMenu } from "@/components/services-menu";
-import { menu, site } from "@/lib/site";
+import { menu } from "@/lib/site";
 
+function HomeLink() {
+  return (
+    <a href="/#top" className="logo">
+      <Logo title="Wedoms home" />
+    </a>
+  );
+}
+
+function Links() {
+  return menu.map((item) =>
+    item.label === "Services" ? (
+      <ServicesMenu key={item.href} />
+    ) : (
+      <a key={item.href} href={item.href}>
+        {item.label}
+      </a>
+    ),
+  );
+}
+
+/** A plain header at the top of the page, and a floating dark bar once you scroll. */
 export function SiteHeader() {
   return (
     <>
@@ -13,47 +33,24 @@ export function SiteHeader() {
         Skip to content
       </a>
       <header className="top">
-        <a href="/#top" className="top-logo">
-          <Image
-            src="/assets/logo.svg"
-            alt="Wedoms home"
-            width={484}
-            height={390}
-            unoptimized
-            loading="eager"
-          />
-        </a>
-        <nav aria-label="Main" className="top-nav">
-          {menu
-            .filter((item) => item.label !== "Contact")
-            .map((item) =>
-              item.label === "Services" ? (
-                <ServicesMenu key={item.href} />
-              ) : (
-                <a key={item.href} href={item.href}>
-                  {item.label}
-                </a>
-              ),
-            )}
-          <a href={site.phoneHref} className="top-phone">
-            <Phone className="icon" aria-hidden="true" />
-            <span>{site.phone}</span>
-          </a>
-          <a href="/#contact" className="btn top-cta">
-            Start a project
-          </a>
+        <HomeLink />
+        <nav aria-label="Main" className="links">
+          <Links />
         </nav>
-        <MobileMenu />
-      </header>
-      <nav aria-label="Quick actions" className="thumbbar">
-        <a href={site.phoneHref}>
-          <Phone className="icon" aria-hidden="true" />
-          Call us
-        </a>
         <a href="/#contact" className="btn">
           Start a project
         </a>
-      </nav>
+      </header>
+      <div className="pill" role="region" aria-label="Quick navigation">
+        <HomeLink />
+        <nav aria-label="Floating" className="links">
+          <Links />
+        </nav>
+        <a href="/#contact" className="btn btn-gold">
+          Start a project
+        </a>
+        <MobileMenu />
+      </div>
     </>
   );
 }
